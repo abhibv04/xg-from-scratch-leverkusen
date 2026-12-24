@@ -43,7 +43,6 @@ Nine inputs per shot, in three families. No weights are set by hand: the model l
 
 Deliberately **not** used as inputs: the shot outcome (it is the answer), the player's name, and StatsBomb's own xG (used only as a benchmark).
 
-![What the model looks at](charts/02_feature_importance.png)
 
 ## Design decisions that matter
 
@@ -60,18 +59,14 @@ Deliberately **not** used as inputs: the shot outcome (it is the answer), the pl
 |---|---|
 | `shots_lib.py` | Turns StatsBomb events into a shots table with all features |
 | `model_utils.py` | Model pipelines, metrics, calibration helpers, data loaders |
-| `03a_build_pooled_shots.py` | Downloads tournaments and Leverkusen 2023/24 shots |
-| `06a_build_league_shots.py` | Downloads four full 2015/16 league seasons (Premier League, La Liga, Serie A, Ligue 1) |
-| `04_final_model_and_domain_shift.py` | Diagnosis: how the tournament model behaves on Leverkusen |
-| `06b_league_fix.py` | Seven training setups, selected by league cross-validation, then the hold-out |
-| `07_domain_vs_volume.py` | Control experiment: league data, or just more data? Also writes `learning_curve.csv`, which `08` reads for chart 03 |
-| `05_season_analysis.py` | Match-level win/draw/loss probabilities, expected points, unbeaten probability |
-| `08_make_charts.py` | Builds every chart in `charts/` |
-| `run_pipeline.py` | Runs the steps above in order, with timing |
-| `side_checks/` | Random forest and neural-network comparison, and the bootstrap noise check behind the footnote on model choice |
-| `learning/` | Early steps kept for reference: `01_build_shots_table.py`, `02_baseline_xg.py`, `03b_feature_experiments.py` |
-| `results/` | Snapshot of the result tables from my run |
-| `charts/` | Charts used in the write-up |
+| `pooled_shots.py` | Downloads tournaments and Leverkusen 2023/24 shots |
+|`feature_experiments.py`| Early step kept for reference- Just a learning code, optional to run.
+| `build_league_shots.py` | Downloads four full 2015/16 league seasons (Premier League, La Liga, Serie A, Ligue 1) |
+| `final_model_and_domain_shift.py` | Diagnosis: how the tournament model behaves on Leverkusen |
+| `league_fix.py` | Seven training setups, selected by league cross-validation, then the hold-out |
+| `domain_vs_volume.py` | Control experiment: league data, or just more data? Also writes `learning_curve.csv`, which `08` reads for chart 03 |
+| `season_analysis.py` | Match-level win/draw/loss probabilities, expected points, unbeaten probability |
+
 
 ## Run it
 
@@ -84,15 +79,14 @@ python run_pipeline.py --dry-run  # print the plan only
 
 Or run the steps yourself, in this order:
 
-1. `03a_build_pooled_shots.py`  → `pooled_shots.csv`
-2. `06a_build_league_shots.py`  → `league_shots.csv`
-3. `04_final_model_and_domain_shift.py` (optional diagnosis)
-4. `06b_league_fix.py`  → `league_cv_results.csv`, `leverkusen_holdout_results.csv`, `leverkusen_xg_v2.csv`
-5. `07_domain_vs_volume.py` (optional control)
-6. `05_season_analysis.py`  → `leverkusen_match_xg.csv`
-7. `08_make_charts.py`  → `charts/`
+1. `build_pooled_shots.py`  → `pooled_shots.csv`
+2. `build_league_shots.py`  → `league_shots.csv`
+3. `final_model_and_domain_shift.py` (optional diagnosis)
+4. `league_fix.py`  → `league_cv_results.csv`, `leverkusen_holdout_results.csv`, `leverkusen_xg_v2.csv`
+5. `domain_vs_volume.py` (optional control)
+6. `season_analysis.py`  → `leverkusen_match_xg.csv`
 
-The two download steps (3a, 6a) take several minutes on the first run and are cached afterwards. If you change `shots_lib.py`, delete `shots_cache/`, `league_cache/` and the two CSVs, then re-run from step 1, otherwise old cached files will be reused without the new column. Step 05 needs an internet connection to read match scores. Chart 03 (the learning curve) is only built if step 07 has been run; otherwise `08` skips it with a note.
+The two download steps  take several minutes on the first run and are cached afterwards. If you change `shots_lib.py`, delete `shots_cache/`, `league_cache/` and the two CSVs, then re-run from step 1, otherwise old cached files will be reused without the new column. 
 
 ## Data and attribution
 
@@ -116,4 +110,6 @@ Data: [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's
 
 ## Author
 
-[Your name] · MSc Data Analytics in Football · [LinkedIn] · [Email]
+Abhinav 
+abhibv04@gmail.com
+Linkedin: 
