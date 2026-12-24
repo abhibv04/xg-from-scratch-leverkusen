@@ -111,4 +111,4 @@ Data: [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's
 
 Abhinav 
 abhibv04@gmail.com
-Linkedin: 
+Linkedin: https://www.linkedin.com/posts/abhinav-b-v-88a048315_variation-in-xg-models-tells-different-stories-activity-7541779966624104449-T3gS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE_rDuoB86dX-Hlt3YtVF0OEI0XI4ucaamI
