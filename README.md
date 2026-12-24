@@ -72,19 +72,18 @@ Deliberately **not** used as inputs: the shot outcome (it is the answer), the pl
 
 ```bash
 pip install -r requirements.txt
-python run_pipeline.py            # core path
-python run_pipeline.py --full     # also runs the diagnosis (04) and the control experiment (07)
-python run_pipeline.py --dry-run  # print the plan only
 ```
 
-Or run the steps yourself, in this order:
+And then run the steps yourself, in this order:
 
-1. `build_pooled_shots.py`  → `pooled_shots.csv`
-2. `build_league_shots.py`  → `league_shots.csv`
-3. `final_model_and_domain_shift.py` (optional diagnosis)
-4. `league_fix.py`  → `league_cv_results.csv`, `leverkusen_holdout_results.csv`, `leverkusen_xg_v2.csv`
-5. `domain_vs_volume.py` (optional control)
-6. `season_analysis.py`  → `leverkusen_match_xg.csv`
+1. 'shots_lib.py'
+2. `pooled_shots.py`  → `pooled_shots.csv`
+3. 'feature_experiments.py' [Optional, just to get an understanding of the feature sets without the goalmouth visibility feature/overall model performance]
+4. `final_model_and_domain_shift.py` 
+5. `build_league_shots.py`  → `league_shots.csv`
+6. `league_fix.py`  → `league_cv_results.csv`, `leverkusen_holdout_results.csv`, `leverkusen_xg_v2.csv`
+7. `domain_vs_volume.py` (optional control)
+8. `season_analysis.py`  → `leverkusen_match_xg.csv`
 
 The two download steps  take several minutes on the first run and are cached afterwards. If you change `shots_lib.py`, delete `shots_cache/`, `league_cache/` and the two CSVs, then re-run from step 1, otherwise old cached files will be reused without the new column. 
 
