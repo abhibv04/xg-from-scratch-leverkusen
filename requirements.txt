@@ -1,0 +1,7 @@
+statsbombpy
+pandas
+numpy
+scipy
+scikit-learn>=1.2
+matplotlib
+mplsoccer
